@@ -1,0 +1,6 @@
+model,cv_mae,test_mae,test_rmse,test_r2,mae_improvement_vs_baseline_pct,is_final
+Baseline,410.0897,368.6616,488.2035,0.3718,0.0,False
+Ridge,333.3179,313.6656,428.7481,0.5155,14.9177,False
+Random Forest,113.6804,124.19,204.507,0.8898,66.3133,False
+XGBoost,104.9256,116.8389,182.5161,0.9122,68.3073,False
+XGBoost (log1p),103.6192,114.1041,189.8161,0.905,69.0491,True

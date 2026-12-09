@@ -1,0 +1,5 @@
+evaluation,split,n_train,n_test,MAE,RMSE,R2
+test,random 80/20,6772,1693.0,83.6253,161.5978,0.9335
+test,date block (last 7 days/month),6497,1968.0,114.1041,189.8161,0.905
+train 5-fold CV,random KFold,6497,,82.3774,,
+train 5-fold CV,GroupKFold (date),6497,,103.6192,,
