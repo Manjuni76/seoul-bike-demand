@@ -1,3 +1,3 @@
-split,test_MAE,test_R2,cv_MAE
-random,83.6253,0.9335,82.3774
-date_block,114.1041,0.905,103.6192
+split,MAE,R2
+random,84.9912,0.9358
+date_block,116.8389,0.9122
