@@ -15,15 +15,23 @@
 
 ## 실행 방법
 
+노트북은 두 개입니다.
+
+| 노트북 | 내용 |
+|---|---|
+| `bike_demand_prediction.ipynb` | 프로젝트 코드: 데이터 불러오기 → 전처리 → 모델 선언 → 학습 → 평가 → 결과 저장(`results/`) |
+| `make_figures.ipynb` | 발표용 그림 생성: `data/`와 `results/`를 읽어서 `figures/`에 저장 |
+
 ### Colab (권장)
 
-1. 위의 **Open in Colab** 배지를 클릭합니다.
+1. 위의 **Open in Colab** 배지를 클릭해서 `bike_demand_prediction.ipynb`를 엽니다.
 2. 메뉴에서 **런타임 → 모두 실행**을 누릅니다.
-3. 첫 코드 셀이 이 레포를 자동으로 `git clone`하고 레포 폴더로 이동한 뒤, `data/SeoulBikeData.csv`를 읽습니다. 필요한 패키지(`shap`, `koreanize-matplotlib` 등)와 한글 폰트(나눔고딕)는 없을 때만 자동 설치됩니다.
+3. 첫 코드 셀이 이 레포를 자동으로 `git clone`하고 레포 폴더로 이동한 뒤, `data/SeoulBikeData.csv`를 읽습니다. 필요한 패키지(`shap`)는 자동 설치됩니다.
+4. 그림이 필요하면 [`make_figures.ipynb`](https://colab.research.google.com/github/<내아이디>/seoul-bike-demand/blob/main/make_figures.ipynb)도 같은 방법으로 **모두 실행**합니다. 레포에 올라간 `results/` 파일을 읽으므로 따로 실행해도 됩니다. 한글 폰트(나눔고딕, `koreanize-matplotlib`)는 자동 설치됩니다.
 
 > Google Drive 마운트, Kaggle/UCI API, 파일 업로드가 필요 없습니다. 노트북은 실행 중에 인터넷에서 데이터를 받지 않습니다(레포에 포함된 `data/` 파일만 읽음).
 >
-> 레포를 fork했다면 노트북 첫 셀의 `REPO_URL`을 본인 레포 주소로 바꿔주세요.
+> 레포를 fork했다면 각 노트북 첫 셀의 `REPO_URL`을 본인 레포 주소로 바꿔주세요.
 
 ### 로컬
 
@@ -40,18 +48,18 @@ pip install -r requirements.txt
 ```
 
 ```bash
-jupyter notebook bike_demand_prediction.ipynb
+jupyter notebook
 ```
 
+- `bike_demand_prediction.ipynb` → `make_figures.ipynb` 순서로 실행합니다.
 - 노트북은 레포 최상위 폴더에서 실행해야 합니다. 데이터는 상대경로 `data/SeoulBikeData.csv`로 읽습니다.
-- 그림은 `figures/`, 수치는 `results/`에 저장됩니다.
 
 ### 예상 실행 시간
 
-| 환경 | 전체 실행 시간 |
-|---|---|
-| CPU 2코어 제한 (Colab 무료 런타임과 같은 코어 수) | 약 1.5분 (측정값 90초) |
-| 로컬 PC (32코어) | 약 40초 |
+| 노트북 | CPU 2코어 제한 (Colab 무료 런타임과 같은 코어 수) | 로컬 PC (32코어) |
+|---|---|---|
+| `bike_demand_prediction.ipynb` | 약 90초 | 약 35초 |
+| `make_figures.ipynb` | 약 10초 | 약 10초 |
 
 Colab은 패키지 설치 시간이 더해져 **약 2~3분**으로 예상합니다. GPU는 필요 없습니다. 결과는 CPU 코어 수와 상관없이 같게 나오도록 고정했습니다(XGBoost 스레드 1개, `random_state=42`).
 
@@ -61,7 +69,8 @@ Colab은 패키지 설치 시간이 더해져 **약 2~3분**으로 예상합니�
 seoul-bike-demand/
 ├── data/
 │   └── SeoulBikeData.csv            # UCI 원본 그대로 (0.6MB, Latin-1 인코딩)
-├── bike_demand_prediction.ipynb     # 모든 코드 (실행 결과 포함)
+├── bike_demand_prediction.ipynb     # 프로젝트 코드 (불러오기 → 전처리 → 모델 → 평가)
+├── make_figures.ipynb               # 발표용 그림 생성
 ├── figures/                         # 발표용 그림 (PNG, dpi 150)
 │   ├── 01_hourly_pattern.png
 │   ├── 02_monthly_demand.png
@@ -74,10 +83,14 @@ seoul-bike-demand/
 │   └── 09_split_comparison.png
 ├── results/
 │   ├── metrics.csv                  # 모델별 CV/test 성능, 베이스라인 대비 개선율
-│   ├── error_by_hour.csv            # 시간대별 MAE·RMSE
+│   ├── error_by_hour.csv            # 시간대별 MAE
 │   ├── split_comparison.csv         # 무작위 vs 날짜 블록 분할
+│   ├── test_predictions.csv         # test 기간 실제값·예측값 (그림 06용)
+│   ├── shap_values.csv              # SHAP 값 (그림 08용)
+│   ├── shap_features.csv            # SHAP 계산에 쓴 피처 값 (그림 08용)
 │   └── results_summary.md           # PPT용 핵심 수치 요약
 ├── requirements.txt
+├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
