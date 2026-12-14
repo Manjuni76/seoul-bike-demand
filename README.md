@@ -2,7 +2,7 @@
 
 내일의 날씨 예보와 달력 정보만으로 **내일 시간대별 서울 전체 따릉이 대여 건수**를 예측하는 회귀 프로젝트입니다. 정형(tabular) 데이터에 ML을 적용했습니다.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<내아이디>/seoul-bike-demand/blob/main/bike_demand_prediction.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Manjuni76/seoul-bike-demand/blob/main/bike_demand_prediction.ipynb)
 
 ## 문제 정의
 
@@ -24,10 +24,15 @@
 
 ### Colab (권장)
 
-1. 위의 **Open in Colab** 배지를 클릭해서 `bike_demand_prediction.ipynb`를 엽니다.
-2. 메뉴에서 **런타임 → 모두 실행**을 누릅니다.
-3. 첫 코드 셀이 이 레포를 자동으로 `git clone`하고 레포 폴더로 이동한 뒤, `data/SeoulBikeData.csv`를 읽습니다. 필요한 패키지(`shap`)는 자동 설치됩니다.
-4. 그림이 필요하면 [`make_figures.ipynb`](https://colab.research.google.com/github/<내아이디>/seoul-bike-demand/blob/main/make_figures.ipynb)도 같은 방법으로 **모두 실행**합니다. 레포에 올라간 `results/` 파일을 읽으므로 따로 실행해도 됩니다. 한글 폰트(나눔고딕, `koreanize-matplotlib`)는 자동 설치됩니다.
+**데이터는 레포의 `data/SeoulBikeData.csv`에 포함되어 있어서 따로 업로드하거나 Drive에 넣을 필요가 없습니다.**
+
+1. 위의 **Open in Colab** 배지를 클릭합니다. (또는 Colab → 파일 → 노트북 열기 → GitHub 탭 → `Manjuni76/seoul-bike-demand` 입력 → `bike_demand_prediction.ipynb` 선택)
+2. 메뉴에서 **런타임 → 모두 실행**을 누릅니다. ("Google에서 작성하지 않은 노트북" 경고가 뜨면 **무시하고 계속**을 누릅니다.)
+3. 첫 번째 셀(0번)이 자동으로 다음을 처리합니다.
+   - 이 레포를 `/content/seoul-bike-demand`에 `git clone`하고 그 폴더로 이동합니다.
+   - Colab에 없는 패키지(`shap`)를 설치합니다.
+4. 이후 셀은 상대 경로 `data/SeoulBikeData.csv`로 데이터를 읽고, 학습·평가 결과를 `results/`에 저장합니다.
+5. 그림이 필요하면 [`make_figures.ipynb`](https://colab.research.google.com/github/Manjuni76/seoul-bike-demand/blob/main/make_figures.ipynb)도 같은 방법으로 **모두 실행**합니다. 레포에 올라간 `results/` 파일을 읽으므로 따로 실행해도 되고, 한글 폰트(`koreanize-matplotlib`)도 자동 설치됩니다.
 
 > Google Drive 마운트, Kaggle/UCI API, 파일 업로드가 필요 없습니다. 노트북은 실행 중에 인터넷에서 데이터를 받지 않습니다(레포에 포함된 `data/` 파일만 읽음).
 >
@@ -36,7 +41,7 @@
 ### 로컬
 
 ```bash
-git clone https://github.com/<내아이디>/seoul-bike-demand.git
+git clone https://github.com/Manjuni76/seoul-bike-demand.git
 ```
 
 ```bash
@@ -52,7 +57,7 @@ jupyter notebook
 ```
 
 - `bike_demand_prediction.ipynb` → `make_figures.ipynb` 순서로 실행합니다.
-- 노트북은 레포 최상위 폴더에서 실행해야 합니다. 데이터는 상대경로 `data/SeoulBikeData.csv`로 읽습니다.
+- 노트북은 레포 최상위 폴더(`seoul-bike-demand/`)에서 열어야 합니다. 데이터는 상대 경로 `data/SeoulBikeData.csv`로 읽습니다. 로컬에서는 0번 셀이 아무 동작도 하지 않습니다.
 
 ### 예상 실행 시간
 
@@ -104,7 +109,7 @@ seoul-bike-demand/
 - **원 논문:** Sathishkumar V E, Jangwoo Park, Yongyun Cho (2020). "Using data mining techniques for bike sharing demand prediction in metropolitan city." *Computer Communications*, 153, 353–366. [doi:10.1016/j.comcom.2020.02.007](https://doi.org/10.1016/j.comcom.2020.02.007)
 - **내용:** 2017-12-01 ~ 2018-11-30, 서울 전체 시간당 대여 건수 8,760행 × 14열 (날씨 9개 + 계절·휴일·운영 여부)
 - **전처리:** 미운영 시간(`Functioning Day = No`) 295행 제거 → 8,465행. 이슬점 온도는 기온과 상관계수 0.914라서 제거.
-- 원본 컬럼명의 `°`가 Latin-1로 저장되어 있어 UTF-8로 읽으면 에러가 납니다. 노트북에서 인코딩을 확인해서 읽고 컬럼명을 영문 snake_case로 바꿉니다. 원본 파일은 수정하지 않았습니다.
+- 원본 컬럼명의 `°`가 Latin-1로 저장되어 있어 UTF-8로 읽으면 에러가 납니다. 노트북에서는 `encoding="latin-1"`로 읽고 컬럼명을 짧은 영문(예: `Temperature(°C)` → `temperature`)으로 바꿉니다. 원본 파일은 수정하지 않았습니다.
 
 ## 주요 결과
 
