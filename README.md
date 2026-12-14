@@ -23,9 +23,7 @@
 
 1. 위의 **Open in Colab** 배지를 클릭합니다. (또는 Colab → 파일 → 노트북 열기 → GitHub 탭 → `Manjuni76/seoul-bike-demand` 입력 → `bike_demand_prediction.ipynb` 선택)
 2. 메뉴에서 **런타임 → 모두 실행**을 누릅니다. ("Google에서 작성하지 않은 노트북" 경고가 뜨면 **무시하고 계속**을 누릅니다.)
-3. 첫 번째 셀(0번)이 자동으로 다음을 처리합니다.
-   - 이 레포를 `/content/seoul-bike-demand`에 `git clone`하고 그 폴더로 이동합니다.
-   - Colab에 없는 패키지(`shap`)를 설치합니다.
+3. 첫 번째 셀(0번)이 이 레포를 `/content/seoul-bike-demand`에 `git clone`하고 그 폴더로 이동합니다. 필요한 패키지(numpy, pandas, scikit-learn, xgboost)는 Colab에 기본 설치되어 있어 따로 설치하지 않습니다.
 4. 이후 셀은 상대 경로 `data/SeoulBikeData.csv`로 데이터를 읽고, 학습·평가 결과를 `results/`에 저장합니다.
 
 > Google Drive 마운트, Kaggle/UCI API, 파일 업로드가 필요 없습니다. 노트북은 실행 중에 인터넷에서 데이터를 받지 않습니다(레포에 포함된 `data/` 파일만 읽음).
@@ -43,7 +41,7 @@ cd seoul-bike-demand
 ```
 
 ```bash
-pip install numpy pandas scikit-learn xgboost shap jupyter
+pip install numpy pandas scikit-learn xgboost jupyter
 ```
 
 ```bash
@@ -74,8 +72,6 @@ seoul-bike-demand/
 │   ├── error_by_hour.csv            # 시간대별 MAE
 │   ├── split_comparison.csv         # 무작위 vs 날짜 블록 분할
 │   ├── test_predictions.csv         # test 기간 실제값·예측값
-│   ├── shap_values.csv              # SHAP 값
-│   ├── shap_features.csv            # SHAP 계산에 쓴 피처 값
 │   └── results_summary.md           # PPT용 핵심 수치 요약
 ├── .gitattributes
 ├── .gitignore
@@ -108,7 +104,6 @@ seoul-bike-demand/
 
 - **오차는 출퇴근 피크에 집중됩니다.** 피크(7~9시, 17~19시) MAE는 166대로 비피크(100대)의 1.7배입니다.
 - **비 오는 시간**은 MAE 180대로, 평균 수요(203대)의 89%에 달합니다. 맑은 시간은 15%입니다.
-- **수요 요인 Top 5 (SHAP):** 시간대, 기온, 일사량, 월, 습도
 - **무작위 분할은 성능을 과대평가합니다.** 같은 모델을 무작위 80/20으로 평가하면 MAE 85대로, 날짜 블록 분할(117대)보다 오차가 27% 작게 나옵니다.
 
 자세한 수치는 [`results/results_summary.md`](results/results_summary.md)에 있습니다.
