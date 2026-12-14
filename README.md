@@ -15,12 +15,7 @@
 
 ## 실행 방법
 
-노트북은 두 개입니다.
-
-| 노트북 | 내용 |
-|---|---|
-| `bike_demand_prediction.ipynb` | 프로젝트 코드: 데이터 불러오기 → 전처리 → 모델 선언 → 학습 → 평가 → 결과 저장(`results/`) |
-| `make_figures.ipynb` | 발표용 그림 생성: `data/`와 `results/`를 읽어서 `figures/`에 저장 |
+실행할 노트북은 `bike_demand_prediction.ipynb` 하나입니다. 데이터 불러오기 → 전처리 → 모델 선언 → 학습 → 평가 → 결과 저장(`results/`) 순서로 진행됩니다.
 
 ### Colab (권장)
 
@@ -32,11 +27,10 @@
    - 이 레포를 `/content/seoul-bike-demand`에 `git clone`하고 그 폴더로 이동합니다.
    - Colab에 없는 패키지(`shap`)를 설치합니다.
 4. 이후 셀은 상대 경로 `data/SeoulBikeData.csv`로 데이터를 읽고, 학습·평가 결과를 `results/`에 저장합니다.
-5. 그림이 필요하면 [`make_figures.ipynb`](https://colab.research.google.com/github/Manjuni76/seoul-bike-demand/blob/main/make_figures.ipynb)도 같은 방법으로 **모두 실행**합니다. 레포에 올라간 `results/` 파일을 읽으므로 따로 실행해도 되고, 한글 폰트(`koreanize-matplotlib`)도 자동 설치됩니다.
 
 > Google Drive 마운트, Kaggle/UCI API, 파일 업로드가 필요 없습니다. 노트북은 실행 중에 인터넷에서 데이터를 받지 않습니다(레포에 포함된 `data/` 파일만 읽음).
 >
-> 레포를 fork했다면 각 노트북 첫 셀의 `REPO_URL`을 본인 레포 주소로 바꿔주세요.
+> 레포를 fork했다면 노트북 첫 셀의 `REPO_URL`을 본인 레포 주소로 바꿔주세요.
 
 ### 로컬
 
@@ -49,14 +43,14 @@ cd seoul-bike-demand
 ```
 
 ```bash
-pip install -r requirements.txt
+pip install numpy pandas scikit-learn xgboost shap jupyter
 ```
 
 ```bash
 jupyter notebook
 ```
 
-- `bike_demand_prediction.ipynb` → `make_figures.ipynb` 순서로 실행합니다.
+- `bike_demand_prediction.ipynb`를 열고 모두 실행합니다.
 - 노트북은 레포 최상위 폴더(`seoul-bike-demand/`)에서 열어야 합니다. 데이터는 상대 경로 `data/SeoulBikeData.csv`로 읽습니다. 로컬에서는 0번 셀이 아무 동작도 하지 않습니다.
 
 ### 예상 실행 시간
@@ -64,7 +58,6 @@ jupyter notebook
 | 노트북 | CPU 2코어 제한 (Colab 무료 런타임과 같은 코어 수) | 로컬 PC (32코어) |
 |---|---|---|
 | `bike_demand_prediction.ipynb` | 약 75초 | 약 30초 |
-| `make_figures.ipynb` | 약 10초 | 약 10초 |
 
 Colab은 패키지 설치 시간이 더해져 **약 2~3분**으로 예상합니다. GPU는 필요 없습니다. 결과는 CPU 코어 수와 상관없이 같게 나오도록 고정했습니다(XGBoost 스레드 1개, `random_state=42`).
 
@@ -75,26 +68,14 @@ seoul-bike-demand/
 ├── data/
 │   └── SeoulBikeData.csv            # UCI 원본 그대로 (0.6MB, Latin-1 인코딩)
 ├── bike_demand_prediction.ipynb     # 프로젝트 코드 (불러오기 → 전처리 → 모델 → 평가)
-├── make_figures.ipynb               # 발표용 그림 생성
-├── figures/                         # 발표용 그림 (PNG, dpi 150)
-│   ├── 01_hourly_pattern.png
-│   ├── 02_monthly_demand.png
-│   ├── 03_temp_vs_demand.png
-│   ├── 04_rain_effect.png
-│   ├── 05_model_comparison.png
-│   ├── 06_pred_vs_actual.png
-│   ├── 07_mae_by_hour.png
-│   ├── 08_shap.png
-│   └── 09_split_comparison.png
 ├── results/
 │   ├── metrics.csv                  # 모델별 CV/test 성능, 베이스라인 대비 개선율
 │   ├── error_by_hour.csv            # 시간대별 MAE
 │   ├── split_comparison.csv         # 무작위 vs 날짜 블록 분할
-│   ├── test_predictions.csv         # test 기간 실제값·예측값 (그림 06용)
-│   ├── shap_values.csv              # SHAP 값 (그림 08용)
-│   ├── shap_features.csv            # SHAP 계산에 쓴 피처 값 (그림 08용)
+│   ├── test_predictions.csv         # test 기간 실제값·예측값
+│   ├── shap_values.csv              # SHAP 값
+│   ├── shap_features.csv            # SHAP 계산에 쓴 피처 값
 │   └── results_summary.md           # PPT용 핵심 수치 요약
-├── requirements.txt
 ├── .gitattributes
 ├── .gitignore
 └── README.md
@@ -124,14 +105,10 @@ seoul-bike-demand/
 
 최종 모델은 test가 아니라 train의 5-fold CV MAE가 가장 낮은 모델로 골랐습니다.
 
-![모델 비교](figures/05_model_comparison.png)
-
 - **오차는 출퇴근 피크에 집중됩니다.** 피크(7~9시, 17~19시) MAE는 166대로 비피크(100대)의 1.7배입니다.
 - **비 오는 시간**은 MAE 180대로, 평균 수요(203대)의 89%에 달합니다. 맑은 시간은 15%입니다.
 - **수요 요인 Top 5 (SHAP):** 시간대, 기온, 일사량, 월, 습도
 - **무작위 분할은 성능을 과대평가합니다.** 같은 모델을 무작위 80/20으로 평가하면 MAE 85대로, 날짜 블록 분할(117대)보다 오차가 27% 작게 나옵니다.
-
-![무작위 vs 날짜 블록 분할](figures/09_split_comparison.png)
 
 자세한 수치는 [`results/results_summary.md`](results/results_summary.md)에 있습니다.
 

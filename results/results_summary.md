@@ -60,16 +60,3 @@
 | 3 | 일사량 (solar_radiation) | 122.7 |
 | 4 | 월 (month) | 95.2 |
 | 5 | 습도 (humidity) | 78.3 |
-
-## 8. 그림 목록 (figures/, `make_figures.ipynb`로 생성)
-| 파일 | 내용 |
-|---|---|
-| 01_hourly_pattern.png | 시간대별 평균 대여 건수 (평일 vs 주말·휴일) |
-| 02_monthly_demand.png | 월별 일평균 대여 건수 |
-| 03_temp_vs_demand.png | 기온과 대여 건수 |
-| 04_rain_effect.png | 강수 여부별 대여 건수 |
-| 05_model_comparison.png | 모델별 Test MAE |
-| 06_pred_vs_actual.png | 예측 vs 실제 (여름 1주, 겨울 1주) |
-| 07_mae_by_hour.png | 시간대별 예측 오차 (MAE) |
-| 08_shap.png | SHAP 피처 중요도 |
-| 09_split_comparison.png | 분할 방식별 Test MAE |
